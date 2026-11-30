@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telugu Phonetic Typer</title>
+<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+<style>
+body{margin:0;padding:12px;font:14px/1.45 "Segoe UI",system-ui,sans-serif;color:#222;background:#fff}
+h1{font-size:16px;margin:0 0 8px}
+textarea{width:100%;box-sizing:border-box;min-height:110px;padding:8px;border:1px solid #bbb;border-radius:6px;
+font:20px/1.7 "Nirmala UI","Noto Sans Telugu",Gautami,sans-serif;resize:vertical}
+textarea:focus{outline:2px solid #b4531f}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;align-items:center}
+button{font:inherit;padding:5px 10px;border:1px solid #bbb;border-radius:6px;background:#f4f2ee;cursor:pointer}
+button.on,button.go{background:#b4531f;color:#fff;border-color:#b4531f}
+label{display:flex;gap:6px;align-items:center;margin:4px 0;font-size:13px}
+#status{font-size:12px;color:#666;min-height:18px}
+details{margin-top:10px;font-size:13px}summary{cursor:pointer;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
+.chip{border:1px solid #ddd;border-radius:6px;padding:1px 6px}
+.chip b{font:16px "Nirmala UI",Gautami,sans-serif;color:#b4531f;margin-left:3px}
+</style>
+</head>
+<body>
+<h1>తెలుగు Phonetic Typer</h1>
+<textarea id="ed" spellcheck="false" placeholder="Type here, e.g. namaskaaram" autofocus></textarea>
+<div class="row">
+  <button id="mode" class="on" title="Ctrl+Space">తెలుగు</button>
+  <button id="ins" class="go" title="Ctrl+Enter">Insert at cursor</button>
+</div>
+<label><input type="checkbox" id="auto" checked> Insert each word into the document when I press space, Enter or punctuation</label>
+<label><input type="checkbox" id="finalM" checked> Final “m” becomes ం</label>
+<label><input type="checkbox" id="font" checked> Set inserted text to Nirmala UI</label>
+<div id="status">Ctrl+Space switches between తెలుగు and English.</div>
+<details>
+<summary>Typing guide</summary>
+<p>namaskaaram → నమస్కారం<br>telugu → తెలుగు<br>raMgu → రంగు<br>vidyaarthi → విద్యార్థి<br>TamaaTaa → టమాటా</p>
+<p>Capitals give retroflex sounds: T Th D Dh N L S. M = ం, H = ః. Double a consonant for a conjunct (kk → క్క). ~n = ఞ, ~N = ఙ.</p>
+<div class="chips" id="vch"></div><div class="chips" id="cch"></div>
+</details>
+<script src="engine.js"></script>
+<script src="taskpane.js"></script>
+</body>
+</html>
